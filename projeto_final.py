@@ -5,7 +5,7 @@
 import random
 import statistics
 
-def media(soma_elementos, numero_de_elementos):
+def media_aritmetica(soma_elementos, numero_de_elementos):
 
     media = soma_elementos / numero_de_elementos
 
@@ -24,3 +24,9 @@ def mediana(lista):
     numero_de_termos = len(lista_em_ordem)
 
     meio = numero_de_termos / 2
+
+    return meio
+
+def desvio_padrao(x):
+
+    
