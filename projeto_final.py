@@ -4,6 +4,7 @@
 
 import random
 import statistics
+from collections import Counter
 
 def media_aritmetica(soma_elementos, numero_de_elementos):
 
@@ -25,8 +26,22 @@ def mediana(lista):
 
     meio = numero_de_termos / 2
 
-    return meio
+def desvio_padrao(lista):
+    return statistics.stdev(lista)
 
-def desvio_padrao(x):
+def gerar_lista_aleatoria(qtd, minimo=0, maximo=100):
+    return [random.randint(minimo, maximo) for _ in range(qtd)]
 
-    
+#lista de teste
+
+if __name__ == "__main__":
+    lista = gerar_lista_aleatoria(10)
+    print("Lista:", lista)
+
+    soma = sum(lista)
+    media = media_aritmetica(soma, len(lista))
+    print("Média:", media)
+    print("Mediana:", mediana(lista))
+    print("Moda:", moda(lista))
+    print("Desvio padrão:", desvio_padrao(lista))
+#ainda não finalziado
