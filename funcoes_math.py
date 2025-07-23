@@ -1,17 +1,18 @@
 
 import random
-import statistics
 from collections import Counter
+from math import sqrt
 
-def media_aritmetica(soma_elementos, numero_de_elementos):
+def media(lista):
 
-    media = soma_elementos / numero_de_elementos
+    quantidade_de_elementos = len(lista)
+
+    media = sum(lista) / quantidade_de_elementos
 
     return media
 
 def moda(lista):
 
-    from collections import Counter
     moda = Counter(lista)
 
     return moda.most_common(1)
@@ -23,8 +24,23 @@ def mediana(lista):
 
     meio = numero_de_termos / 2
 
+    if meio % 2 == 0:
+        mediada = (lista_em_ordem[meio - 1] + lista_em_ordem[meio])
+    else:
+        mediada = lista_em_ordem[meio]
+    return mediada
+
 def desvio_padrao(lista):
-    return statistics.stdev(lista)
+
+    n = len(lista) # quantidade de elementos para está função
+
+    soma_dos_quadrados = sum((x - media) for x in lista)
+
+    variacao = soma_dos_quadrados / (n - 1)
+
+    desvio = sqrt(variacao)
+
+    return desvio
 
 def gerar_lista_aleatoria(qtd, minimo=0, maximo=100):
     return [random.randint(minimo, maximo) for _ in range(qtd)]
