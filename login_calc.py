@@ -45,9 +45,9 @@ def info_user():
 
     if not os.path.exists("projeto-final-grupo-4-ilp/log.txt"):
         with open("projeto-final-grupo-4-ilp/log.txt","x", encoding="utf-8") as log:
-            log.write(repr(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}"))
+            log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
     else:
         with open("projeto-final-grupo-4-ilp/log.txt","a", encoding="utf-8") as log:
-            log.write(repr(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}"))
+            log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
 
 info_user()

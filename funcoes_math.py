@@ -52,7 +52,7 @@ if __name__ == "__main__":
     print("Lista:", lista)
 
     soma = sum(lista)
-    media = media_aritmetica(soma, len(lista))
+    media = media(soma, len(lista))
     print("Média:", media)
     print("Mediana:", mediana(lista))
     print("Moda:", moda(lista))
