@@ -1,44 +1,53 @@
+# Informações do usuário: Nome, lista de numeros 
+import os
 import datetime
 
-datetime_login = datetime.datetime.now()
+lista_numero = []
 
 def insereNumeros():
-    qtd_numeros = int(input("Deseja informar quantos números? "))
-    for i in range (qtd_numeros):
-        numeros = int(input(f"Digite o número {i+1} da sua lista: "))
-        lista_numeros.append(numeros)
+    qtd_numeros = int(input("Informe a quantidade de números que serão digitados: "))
 
-nome = input("Informe seu nome: ")
-lista_numeros = []
+    for i in range(qtd_numeros):
+        numero = int(input(f"Digite o número {i+1} da sua lista de números: "))
+        lista_numero.append(numero)
+    executando = True
+    while executando:
+        op = input("Deseja adicionar mais números? (s/n):").lower()
+        while (op == 's'):
+            insereNumeros()
+            op = input("Deseja adicionar mais números? (s/n):").lower()
 
-executando = True
-while (executando):
-    try:
-        iniciar = input("Deseja iniciar? (s/n): ").lower()
-
-        if iniciar not in ["s", "n"]:
-            print("Opção inválida. Tente novamente, digite 's' ou 'n'.")
+        if op not in ["s", "n"]:
+            print("Opção inválida")
             continue
-        elif iniciar =="n": # Sai do primeiro while(True)  
-            break
+        if op == "n":
+            executando = False
+            print(lista_numero)
+    
+ 
 
-        else:
-            while (True):
-                insereNumeros()
-
-                while True: # validação de op
-                    op = input("Deseja informar mais números? (s/n): ")
-                    if op not in ["s", "n"]:
-                        print("Opção inválida. Tente novamente, digite 's' ou 'n'.")
-                        continue
-                    break
-                if op == 'n': # Sai do while(True) interno e externo
-                    executando = False
-                    break
-                    
-
+def info_user():
+    datetime_login = datetime.datetime.now()
+    nome = input("Informe seu nome: ")
+    
+    op_inserir_numeros = input("Deseja criar sua própria lista de numeros? (s/n):" ).lower()
         
-    except ValueError:
-        print("Você informou um valor inválido.")
+    if op_inserir_numeros == "s":
+        insereNumeros()
+    elif op_inserir_numeros == "n":
+        pass
+        # criar uma aleatoria
+    else:
+        print("Opção inválida")
 
-print(lista_numeros)
+    
+    
+
+    if not os.path.exists("projeto-final-grupo-4-ilp/log.txt"):
+        with open("projeto-final-grupo-4-ilp/log.txt","x", encoding="utf-8") as log:
+            log.write(repr(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}"))
+    else:
+        with open("projeto-final-grupo-4-ilp/log.txt","a", encoding="utf-8") as log:
+            log.write(repr(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}"))
+
+info_user()
