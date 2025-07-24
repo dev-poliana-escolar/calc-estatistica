@@ -4,4 +4,4 @@
 
 ## Instruções
 
-- Sigam as instruções constantes no arquivo com a lista de projetos relativa ao projeto escolhido para o seu grupo.
+Antes de utilizar essa branch, tenha conhecimento basico de ambiente virtual.
