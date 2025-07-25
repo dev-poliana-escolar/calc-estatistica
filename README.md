@@ -2,6 +2,23 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=19952851&assignment_repo_type=AssignmentRepo)
 # Projeto Final da Disciplina
 
-## Instruções
-
 Antes de utilizar essa branch, tenha conhecimento basico de ambiente virtual.
+
+## Tema: Calculadora de Estatísticas de Dados
+
+- **Descrição:** Implementar uma calculadora que ACEITE UMA LISTA DE NÚMEROS e calcule estatísticas básicas.
+
+- **Funcionalidades (50 pontos):**
+	1. Criar um arquivo de log com as operações realizadas, o resultado e data/hora (10 pontos).
+	2. Implementação de uma função para gerar números aleatórios para testar as funcionalidades (10 pontos).
+	3. Cálculo de média, mediana, moda e desvio padrão (20 pontos).
+	4. Exibir um resumo dos dados em tela a partir dos registros em arquivo de texto (10 pontos).
+
+
+## Discentes 
+Maria Poliana Pinheiro de Paiva\
+Matheus Eduardo\
+Jonathan\
+Joannesberg
+
+
