@@ -37,10 +37,19 @@ def media(lista_numero):
     return media
 
 def moda(lista_numero):
+    contagem = Counter(lista_numero)
+    max_freq = max(contagem.values())
 
-    moda = Counter(lista_numero)
+    modas = [num for num, freq in contagem.items() if freq == max_freq]
 
-    return moda.most_common(1)[0][0]
+    # Se todos os elementos aparecem 1 vez, não há moda
+    if len(modas) == len(lista_numero):
+        return "Amodal"  # ou "Sem moda", se preferir
+    elif len(modas) == 1:
+        return modas[0]
+    else:
+        return modas  # múltiplas modas
+
 
 def mediana(lista_numero):
     if not lista_numero:
