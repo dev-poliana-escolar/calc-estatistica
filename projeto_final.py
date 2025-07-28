@@ -109,11 +109,36 @@ def info_user():
     else:
         print("Opção inválida")
 
-    if not os.path.exists("projeto-final-grupo-4-ilp/log.txt"):
-        with open("projeto-final-grupo-4-ilp/log.txt","x", encoding="utf-8") as log:
-            log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
-    else:
-        with open("projeto-final-grupo-4-ilp/log.txt","a", encoding="utf-8") as log:
-            log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
+    
+    def caminho_relativo(arquivo):
+        #Garante que o arquivo seja salvo dentro da pasta 'projeto-final-grupo-4-ilp'
+        if os.path.basename(os.getcwd()) == "projeto-final-grupo-4-ilp":
+            return arquivo
+        else:
+            return os.path.join("projeto-final-grupo-4-ilp", arquivo)
+
+    caminho_log = caminho_relativo("log.txt")
+    caminho_hist = caminho_relativo("historico.txt")
+
+    # Cria a pasta se necessário (caso esteja fora e ela não exista)
+    for caminho in [caminho_log, caminho_hist]:
+        pasta = os.path.dirname(caminho)
+        if pasta and not os.path.exists(pasta):
+            os.makedirs(pasta) # Se a pasta não existe, crie
+
+    # Escreve no log.txt (modo "x" só se ainda não existir, senão "a")
+    modo = "x" if not os.path.exists(caminho_log) else "a"
+    with open(caminho_log, modo, encoding="utf-8", newline="\n") as log:
+        log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
+
+    # Cria o histórico só se ainda não existir
+    if not os.path.exists(caminho_hist):
+        with open(caminho_hist, "x", encoding="utf-8", newline="\n") as hist:
+            hist.write(f"\t==== Histórico de cálculos ====\n")
+            hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
+            hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
+            hist.write("Resultados dos cálculos:\n")
+    
+    
 
 info_user()
