@@ -131,13 +131,13 @@ def info_user():
     with open(caminho_log, modo, encoding="utf-8", newline="\n") as log:
         log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
 
-    # Cria o histórico só se ainda não existir
-    if not os.path.exists(caminho_hist):
-        with open(caminho_hist, "x", encoding="utf-8", newline="\n") as hist:
-            hist.write(f"\t==== Histórico de cálculos ====\n")
-            hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
-            hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
-            hist.write("Resultados dos cálculos:\n")
+  
+    modo = "x" if not os.path.exists(caminho_hist) else "a"
+    with open(caminho_hist, "x", encoding="utf-8", newline="\n") as hist:
+        hist.write(f"\t==== Histórico de cálculos ====\n")
+        hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
+        hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
+        hist.write("Resultados dos cálculos:\n")
     
     
 
