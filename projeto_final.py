@@ -89,8 +89,7 @@ def gerar_lista_aleatoria():
             return [random.randint(minimo, maximo) for _ in range(qtd)]
         except ValueError:
             print("Por favor, digite apenas valores numéricos inteiros.")
-
-
+            
 def menu():
     print("\t ---- CALCULADORA ESTRATOSFÉRICA ----\nOpções de operações: \
           \n1 - Média\n2 - Mediana\n3 - Moda\n4 - Desvio padrão\n5 - Todas operações\n0 - SAIR")
@@ -133,7 +132,8 @@ def info_user():
         insereNumeros()
 
     elif op_inserir_numeros == 2:
-        gerar_lista_aleatoria()
+        lista = gerar_lista_aleatoria()
+        print("Lista gerada:", lista)
     else:
         print("Opção inválida")
 
