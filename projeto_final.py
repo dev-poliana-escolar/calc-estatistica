@@ -76,6 +76,7 @@ def desvio_padrao(lista_numero):
     return desvio
 
 def gerar_lista_aleatoria():
+    global lista_numero
     while True:
         try:
             qtd = int(input("Quantidade de números a gerar: "))
@@ -86,7 +87,8 @@ def gerar_lista_aleatoria():
                 print("O valor mínimo não pode ser maior que o máximo. Tente novamente.")
                 continue
 
-            return [random.randint(minimo, maximo) for _ in range(qtd)]
+            lista_numero = [random.randint(minimo, maximo) for _ in range(qtd)]
+            break 
         except ValueError:
             print("Por favor, digite apenas valores numéricos inteiros.")
             
@@ -132,8 +134,8 @@ def info_user():
         insereNumeros()
 
     elif op_inserir_numeros == 2:
-        lista = gerar_lista_aleatoria()
-        print("Lista gerada:", lista)
+        gerar_lista_aleatoria()
+        print("Lista gerada:", lista_numero)
     else:
         print("Opção inválida")
 
