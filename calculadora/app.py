@@ -74,12 +74,7 @@ def index():
             'data': datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
         }
 
-        operacoes = {
-            'media': media(numeros),
-            'moda': moda(numeros),
-            'mediana': mediana(numeros),
-            'desvio': desvio_padrao(numeros),
-        }
+        operacoes = str(f"\nMédia: {resultado["media"]}\nMediana: {resultado["mediana"]}\nModa: {resultado["moda"]}\nDesvio padrão: {resultado["desvio"]}")
 
         salvar_log_e_historico(nome, resultado['data'], operacoes, numeros)
 
@@ -97,7 +92,7 @@ def salvar_log_e_historico(nome, datahora, operacoes, numeros):
 
     caminho_hist = os.path.join(pasta, "historico.txt")
     with open(caminho_hist, "a", encoding="utf-8", newline="\n") as hist:
-        hist.write(f"\n=== Histórico de cálculos ===\nUsuário: {nome}\nData/hora: {datahora}")
+        hist.write(f"\n=== Histórico de cálculos ===\nUsuário: {nome}\nData/hora: {datahora}\n")
         hist.write(f"Lista: {numeros}\n")
         hist.write(f"Resultado do cálculo: {operacoes}\n")
         
