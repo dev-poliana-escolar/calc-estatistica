@@ -36,10 +36,19 @@ def media(lista_numero):
     return media
 
 def moda(lista_numero):
+    contagem = Counter(lista_numero)
+    max_freq = max(contagem.values())
 
-    moda = Counter(lista_numero)
+    modas = [num for num, freq in contagem.items() if freq == max_freq]
 
-    return moda.most_common(1)[0][0]
+    # Se todos os elementos aparecem 1 vez, não há moda
+    if len(modas) == len(lista_numero):
+        return "Amodal"  # ou "Sem moda", se preferir
+    elif len(modas) == 1:
+        return modas[0]
+    else:
+        return modas  # múltiplas modas
+
 
 def mediana(lista_numero):
     if not lista_numero:
@@ -65,8 +74,20 @@ def desvio_padrao(lista_numero):
 
     return desvio
 
-def gerar_lista_aleatoria(qtd, minimo=0, maximo=100):
-    return [random.randint(minimo, maximo) for _ in range(qtd)]
+def gerar_lista_aleatoria():
+    while True:
+        try:
+            qtd = int(input("Quantidade de números a gerar: "))
+            minimo = int(input("Valor mínimo: "))
+            maximo = int(input("Valor máximo: "))
+            
+            if minimo > maximo:
+                print("O valor mínimo não pode ser maior que o máximo. Tente novamente.")
+                continue
+
+            return [random.randint(minimo, maximo) for _ in range(qtd)]
+        except ValueError:
+            print("Por favor, digite apenas valores numéricos inteiros.")
 
 
 def menu():
@@ -74,23 +95,32 @@ def menu():
           \n1 - Média\n2 - Mediana\n3 - Moda\n4 - Desvio padrão\n5 - Todas operações\n0 - SAIR")
     
     op = int(input("Digite o número que corresponde a sua opção: "))
+    resultado = ""
+    nome_operacao = ""
     if op ==1:
-        print(f"Média da lista {lista_numero} é: {media(lista_numero)}")
+        nome_operacao = "Média"
+        resultado = f"Média da lista {lista_numero} é: {media(lista_numero)}"
     elif op == 2:
-        print(f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}")
+        nome_operacao = "Mediana"
+        resultado = f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}"
     elif op ==3:
-        print(f"Moda da lista {lista_numero} é: {moda(lista_numero)}")
+        nome_operacao = "Moda"
+        resultado = f"Moda da lista {lista_numero} é: {moda(lista_numero)}"
     elif op ==4:
-        print(f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero)}")
+        nome_operacao = "Desvio padrão"
+        resultado = f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
     elif op ==5:
-        print(f"Média da lista {lista_numero} é: {media(lista_numero)}")
-        print(f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}")
-        print(f"Moda da lista {lista_numero} é: {moda(lista_numero)}")
-        print(f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero)}")
+        nome_operacao = "Todas as operações"
+        resultado += f"Média da lista {lista_numero} é: {media(lista_numero)}\n"
+        resultado += f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}\n"
+        resultado += f"Moda da lista {lista_numero} é: {moda(lista_numero)}\n"
+        resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
     elif op == 0:
-        print("Obrigada! Volte sempre que precisar.")
+        nome_operacao = "Programa Encerrado."
+        resultado = "Obrigada! Volte sempre que precisar."
     
- 
+    print(resultado)
+    return nome_operacao, resultado
 
 def info_user():
     datetime_login = datetime.datetime.now()
@@ -100,11 +130,9 @@ def info_user():
         
     if op_inserir_numeros == 1:
         insereNumeros()
-        menu()
+
     elif op_inserir_numeros == 2:
-        
-        pass
-        # criar uma aleatoria
+        gerar_lista_aleatoria()
     else:
         print("Opção inválida")
 
@@ -115,7 +143,8 @@ def info_user():
             return arquivo
         else:
             return os.path.join("projeto-final-grupo-4-ilp", arquivo)
-
+    nome_operacao ,resultado_operacao = menu()
+    linha_log = f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')} | Operação: {nome_operacao}\n"
     caminho_log = caminho_relativo("log.txt")
     caminho_hist = caminho_relativo("historico.txt")
 
@@ -128,15 +157,15 @@ def info_user():
     # Escreve no log.txt (modo "x" só se ainda não existir, senão "a")
     modo = "x" if not os.path.exists(caminho_log) else "a"
     with open(caminho_log, modo, encoding="utf-8", newline="\n") as log:
-        log.write(f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')}\n")
+        log.write(linha_log)
 
   
     modo = "x" if not os.path.exists(caminho_hist) else "a"
-    with open(caminho_hist, "x", encoding="utf-8", newline="\n") as hist:
-        hist.write(f"\t==== Histórico de cálculos ====\n")
+    with open(caminho_hist, modo, encoding="utf-8", newline="\n") as hist:
+        hist.write(f"\n\t==== Histórico de cálculos ====\n")
         hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
         hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
-        hist.write("Resultados dos cálculos:\n")
+        hist.write(f"Resultados dos cálculos: \n{resultado_operacao}\n")
     
     
 
