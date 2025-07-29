@@ -101,7 +101,7 @@ def menu():
     nome_operacao = ""
     if op ==1:
         nome_operacao = "Média"
-        resultado = f"Média da lista {lista_numero} é: {media(lista_numero)}"
+        resultado = f"Média da lista {lista_numero} é: {media(lista_numero):.2f}"
     elif op == 2:
         nome_operacao = "Mediana"
         resultado = f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}"
@@ -110,13 +110,13 @@ def menu():
         resultado = f"Moda da lista {lista_numero} é: {moda(lista_numero)}"
     elif op ==4:
         nome_operacao = "Desvio padrão"
-        resultado = f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
+        resultado = f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero):.2f}"
     elif op ==5:
         nome_operacao = "Todas as operações"
-        resultado += f"Média da lista {lista_numero} é: {media(lista_numero)}\n"
+        resultado += f"Média da lista {lista_numero} é: {media(lista_numero):.2f}\n"
         resultado += f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}\n"
         resultado += f"Moda da lista {lista_numero} é: {moda(lista_numero)}\n"
-        resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
+        resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero):.2f}"
     elif op == 0:
         nome_operacao = "Programa Encerrado."
         resultado = "Obrigada! Volte sempre que precisar."
