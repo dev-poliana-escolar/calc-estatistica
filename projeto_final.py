@@ -75,8 +75,20 @@ def desvio_padrao(lista_numero):
 
     return desvio
 
-def gerar_lista_aleatoria(qtd, minimo=0, maximo=100):
-    return [random.randint(minimo, maximo) for _ in range(qtd)]
+def gerar_lista_aleatoria():
+    while True:
+        try:
+            qtd = int(input("Quantidade de números a gerar: "))
+            minimo = int(input("Valor mínimo: "))
+            maximo = int(input("Valor máximo: "))
+            
+            if minimo > maximo:
+                print("O valor mínimo não pode ser maior que o máximo. Tente novamente.")
+                continue
+
+            return [random.randint(minimo, maximo) for _ in range(qtd)]
+        except ValueError:
+            print("Por favor, digite apenas valores numéricos inteiros.")
 
 
 def menu():
@@ -121,9 +133,7 @@ def info_user():
         insereNumeros()
 
     elif op_inserir_numeros == 2:
-        
-        pass
-        # criar uma aleatoria
+        gerar_lista_aleatoria()
     else:
         print("Opção inválida")
 
