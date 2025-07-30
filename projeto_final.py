@@ -7,9 +7,6 @@ import random
 from collections import Counter
 from math import sqrt
 
-lista_numero = []
-
-
 def insereNumeros():
      while True:
         qtd_numeros = int(input("Informe a quantidade de números que serão digitados: "))
@@ -36,10 +33,19 @@ def media(lista_numero):
     return media
 
 def moda(lista_numero):
+    contagem = Counter(lista_numero)
+    max_freq = max(contagem.values())
 
-    moda = Counter(lista_numero)
+    modas = [num for num, freq in contagem.items() if freq == max_freq]
 
-    return moda.most_common(1)[0][0]
+    # Se todos os elementos aparecem 1 vez, não há moda
+    if len(modas) == len(lista_numero):
+        return "Amodal"  # ou "Sem moda", se preferir
+    elif len(modas) == 1:
+        return modas[0]
+    else:
+        return modas  # múltiplas modas
+
 
 def mediana(lista_numero):
     if not lista_numero:
@@ -56,19 +62,35 @@ def mediana(lista_numero):
 def desvio_padrao(lista_numero):
 
     n = len(lista_numero) # quantidade de elementos para está função
-    media = sum(lista_numero)/n
-    soma_dos_quadrados = sum((x - media)**2 for x in lista_numero)
+    desvio = 0
 
-    variacao = soma_dos_quadrados / (n - 1)
+    if (n>1):
+        media = sum(lista_numero)/n
+        soma_dos_quadrados = sum((x - media)**2 for x in lista_numero)
 
-    desvio = sqrt(variacao)
+        variacao = soma_dos_quadrados / (n - 1)
+
+        desvio = sqrt(variacao)
 
     return desvio
 
-def gerar_lista_aleatoria(qtd, minimo=0, maximo=100):
-    return [random.randint(minimo, maximo) for _ in range(qtd)]
+def gerar_lista_aleatoria():
+    global lista_numero
+    while True:
+        try:
+            qtd = int(input("Quantidade de números a gerar: "))
+            minimo = int(input("Valor MÍNIMO possível: "))
+            maximo = int(input("Valor MÁXIMO possível: "))
+            
+            if minimo > maximo:
+                print("O valor mínimo não pode ser maior que o máximo. Tente novamente.")
+                continue
 
-
+            lista_numero = [random.randint(minimo, maximo) for _ in range(qtd)]
+            break 
+        except ValueError:
+            print("Por favor, digite apenas valores numéricos inteiros.")
+            
 def menu():
     print("\t ---- CALCULADORA ESTRATOSFÉRICA ----\nOpções de operações: \
           \n1 - Média\n2 - Mediana\n3 - Moda\n4 - Desvio padrão\n5 - Todas operações\n0 - SAIR")
@@ -78,7 +100,7 @@ def menu():
     nome_operacao = ""
     if op ==1:
         nome_operacao = "Média"
-        resultado = f"Média da lista {lista_numero} é: {media(lista_numero)}"
+        resultado = f"Média da lista {lista_numero} é: {media(lista_numero):.2f}"
     elif op == 2:
         nome_operacao = "Mediana"
         resultado = f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}"
@@ -87,16 +109,16 @@ def menu():
         resultado = f"Moda da lista {lista_numero} é: {moda(lista_numero)}"
     elif op ==4:
         nome_operacao = "Desvio padrão"
-        resultado = f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
+        resultado = f"Desvio da lista {lista_numero} é: {desvio_padrao(lista_numero):.2f}"
     elif op ==5:
         nome_operacao = "Todas as operações"
-        resultado += f"Média da lista {lista_numero} é: {media(lista_numero)}\n"
+        resultado += f"Média da lista {lista_numero} é: {media(lista_numero):.2f}\n"
         resultado += f"Mediana da lista {lista_numero} é: {mediana(lista_numero)}\n"
         resultado += f"Moda da lista {lista_numero} é: {moda(lista_numero)}\n"
-        resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero)}"
+        resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero):.2f}"
     elif op == 0:
         nome_operacao = "Programa Encerrado."
-        resultado = "Obrigada! Volte sempre que precisar."
+        resultado = "Finalizou o programa."
     
     print(resultado)
     return nome_operacao, resultado
@@ -111,9 +133,8 @@ def info_user():
         insereNumeros()
 
     elif op_inserir_numeros == 2:
-        
-        pass
-        # criar uma aleatoria
+        gerar_lista_aleatoria()
+        print("Lista gerada:", lista_numero)
     else:
         print("Opção inválida")
 
