@@ -8,9 +8,6 @@ import random
 from collections import Counter
 from math import sqrt
 
-lista_numero = []
-
-
 def insereNumeros():
      while True:
         qtd_numeros = int(input("Informe a quantidade de números que serão digitados: "))
@@ -83,8 +80,8 @@ def gerar_lista_aleatoria():
     while True:
         try:
             qtd = int(input("Quantidade de números a gerar: "))
-            minimo = int(input("Valor mínimo: "))
-            maximo = int(input("Valor máximo: "))
+            minimo = int(input("Valor MÍNIMO possível: "))
+            maximo = int(input("Valor MÁXIMO possível: "))
             
             if minimo > maximo:
                 print("O valor mínimo não pode ser maior que o máximo. Tente novamente.")
@@ -122,7 +119,7 @@ def menu():
         resultado += f"Desvio padrão da lista {lista_numero} é: {desvio_padrao(lista_numero):.2f}"
     elif op == 0:
         nome_operacao = "Programa Encerrado."
-        resultado = "Obrigada! Volte sempre que precisar."
+        resultado = "Finalizou o programa."
     
     print(resultado)
     return nome_operacao, resultado
