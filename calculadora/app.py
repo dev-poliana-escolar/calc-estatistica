@@ -18,6 +18,21 @@ def moda(lista_numero):
     moda = Counter(lista_numero)
     return moda.most_common(1)[0][0]
 
+
+def moda(lista_numero):
+    contagem = Counter(lista_numero)
+    max_freq = max(contagem.values())
+
+    modas = [num for num, freq in contagem.items() if freq == max_freq]
+
+    # Se todos os elementos aparecem 1 vez, não há moda
+    if len(modas) == len(lista_numero):
+        return "Amodal"  # ou "Sem moda", se preferir
+    elif len(modas) == 1:
+        return modas[0]
+    else:
+        return modas  # múltiplas modas
+
 def mediana(lista_numero):
     if not lista_numero:
         return None
@@ -48,6 +63,7 @@ def index():
         nome = request.form['nome']
         numeros = [int(x) for x in numeros_str.split(',') if x.strip().isdigit()]
 
+
         resultado = {
             'media': media(numeros),
             'moda': moda(numeros),
@@ -58,14 +74,16 @@ def index():
             'data': datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
         }
 
-        salvar_log_e_historico(nome, resultado['data'], numeros)
+        operacoes = str(f"\nMédia: {resultado["media"]}\nMediana: {resultado["mediana"]}\nModa: {resultado["moda"]}\nDesvio padrão: {resultado["desvio"]}")
+
+        salvar_log_e_historico(nome, resultado['data'], operacoes, numeros)
 
         return render_template('resultado.html', resultado=resultado)
 
     return render_template('index.html')
 
-def salvar_log_e_historico(nome, datahora, numeros):
-    pasta = "projeto-final-grupo-4-ilp"
+def salvar_log_e_historico(nome, datahora, operacoes, numeros):
+    pasta = "arquivos"
     os.makedirs(pasta, exist_ok=True)
 
     caminho_log = os.path.join(pasta, "log.txt")
@@ -73,9 +91,11 @@ def salvar_log_e_historico(nome, datahora, numeros):
         log.write(f"Nome do usuário: {nome} | Data e hora: {datahora}\n")
 
     caminho_hist = os.path.join(pasta, "historico.txt")
-    with open(caminho_hist, "a", encoding="utf-8") as hist:
+    with open(caminho_hist, "a", encoding="utf-8", newline="\n") as hist:
         hist.write(f"\n=== Histórico de cálculos ===\nUsuário: {nome}\nData/hora: {datahora}\n")
-        hist.write(f"Lista: {numeros}\n\n")
+        hist.write(f"Lista: {numeros}\n")
+        hist.write(f"Resultado do cálculo: {operacoes}\n")
+        
 
 if __name__ == '__main__':
     app.run(debug=True)
