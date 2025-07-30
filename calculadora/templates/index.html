@@ -10,10 +10,29 @@
         <label>Seu nome:</label><br>
         <input type="text" name="nome" required><br><br>
 
-        <label>Digite os números separados por vírgula:</label><br>
-        <input type="text" name="numeros" required placeholder="ex: 10, 20, 30"><br><br>
+        <div id="prencher__manual">
+            <label>Digite os números separados por vírgula:</label><br>
+            <input type="text" name="numeros" placeholder="ex: 10, 20, 30"><br><br>
+        </div>
+
+         <label>
+            <input type="checkbox" id="aleatorio" onclick="ativarCampos()"> Deseja criar aleatório?
+        </label><br><br>
+
+        <div id="formulario__prencher-aleatorio" style="display:none;">
+            <label>Quantidade de números:</label><br>
+            <input type="number" name="qtd" required><br><br>
+
+            <label>Valor mínimo possível:</label><br>
+            <input type="number" name="minimo" required><br><br>
+
+            <label>Valor máximo possível:</label><br>
+            <input type="number" name="maximo" required><br><br>
+        </div>
 
         <button type="submit">Calcular</button>
     </form>
+
+<script src="../static/js/script.js"></script>
 </body>
 </html>
