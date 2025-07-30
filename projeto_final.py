@@ -66,12 +66,15 @@ def mediana(lista_numero):
 def desvio_padrao(lista_numero):
 
     n = len(lista_numero) # quantidade de elementos para está função
-    media = sum(lista_numero)/n
-    soma_dos_quadrados = sum((x - media)**2 for x in lista_numero)
+    desvio = 0
 
-    variacao = soma_dos_quadrados / (n - 1)
+    if (n>1):
+        media = sum(lista_numero)/n
+        soma_dos_quadrados = sum((x - media)**2 for x in lista_numero)
 
-    desvio = sqrt(variacao)
+        variacao = soma_dos_quadrados / (n - 1)
+
+        desvio = sqrt(variacao)
 
     return desvio
 
