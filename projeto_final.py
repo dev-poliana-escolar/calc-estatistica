@@ -8,6 +8,7 @@ import random
 from collections import Counter
 from math import sqrt
 
+lista_numero = []
 def insereNumeros():
      while True:
         qtd_numeros = int(input("Informe a quantidade de números que serão digitados: "))
@@ -146,30 +147,52 @@ def info_user():
             return arquivo
         else:
             return os.path.join("projeto-final-grupo-4-ilp", arquivo)
-    nome_operacao ,resultado_operacao = menu()
-    linha_log = f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')} | Operação: {nome_operacao}\n"
-    caminho_log = caminho_relativo("log.txt")
-    caminho_hist = caminho_relativo("historico.txt")
-
-    # Cria a pasta se necessário (caso esteja fora e ela não exista)
-    for caminho in [caminho_log, caminho_hist]:
-        pasta = os.path.dirname(caminho)
-        if pasta and not os.path.exists(pasta):
-            os.makedirs(pasta) # Se a pasta não existe, crie
-
-    # Escreve no log.txt (modo "x" só se ainda não existir, senão "a")
-    modo = "x" if not os.path.exists(caminho_log) else "a"
-    with open(caminho_log, modo, encoding="utf-8", newline="\n") as log:
-        log.write(linha_log)
-
-  
-    modo = "x" if not os.path.exists(caminho_hist) else "a"
-    with open(caminho_hist, modo, encoding="utf-8", newline="\n") as hist:
-        hist.write(f"\n\t==== Histórico de cálculos ====\n")
-        hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
-        hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
-        hist.write(f"Resultados dos cálculos: \n{resultado_operacao}\n")
     
+    while True:
+        nome_operacao ,resultado_operacao = menu()
+        linha_log = f"Nome do usuário: {nome} | Data e hora: {datetime_login.strftime('%c')} | Operação: {nome_operacao}\n"
+        caminho_log = caminho_relativo("log.txt")
+        caminho_hist = caminho_relativo("historico.txt")
+
+        # Cria a pasta se necessário (caso esteja fora e ela não exista)
+        for caminho in [caminho_log, caminho_hist]:
+            pasta = os.path.dirname(caminho)
+            if pasta and not os.path.exists(pasta):
+                os.makedirs(pasta) # Se a pasta não existe, crie
+
+        # Escreve no log.txt (modo "x" só se ainda não existir, senão "a")
+        modo = "x" if not os.path.exists(caminho_log) else "a"
+        with open(caminho_log, modo, encoding="utf-8", newline="\n") as log:
+            log.write(linha_log)
+
     
+        modo = "x" if not os.path.exists(caminho_hist) else "a"
+        with open(caminho_hist, modo, encoding="utf-8", newline="\n") as hist:
+            hist.write(f"\n\t==== Histórico de cálculos ====\n")
+            hist.write(f"Usuário: {nome}\nData/hora: {datetime_login.strftime('%c')}\n")
+            hist.write(f"Lista de números fornecida/criada:\n{lista_numero}\n")
+            hist.write(f"Resultados dos cálculos: \n{resultado_operacao}\n")
+            
+        continuar = input("\nDeseja realizar outra operação? (s/n): ").lower()
+        while continuar not in ['s', 'n']:
+            continuar = input("Resposta inválida. Deseja realizar outra operação com a mesma lista? (s/n): ").lower()
+        if continuar == 'n':
+            print("Programa finalizado.")
+            break
+
+        nova_lista = input("\nDeseja criar uma nova lista de números? (s/n): ").lower()
+        while nova_lista not in ['s', 'n']:
+            nova_lista = input("Resposta inválida. Deseja criar uma nova lista? (s/n): ").lower()
+            
+        if nova_lista == 's':
+            lista_numero.clear()
+            op_inserir_numeros = int(input("Digite 1 para criar sua própria lista de números ou 2 para criar uma aleatória: "))
+            if op_inserir_numeros == 1:
+                insereNumeros()
+            elif op_inserir_numeros == 2:
+                gerar_lista_aleatoria()
+                print("Lista gerada:", lista_numero)
+            else:
+                print("Opção inválida")
 
 info_user()
