@@ -51,50 +51,84 @@ def gerar_lista_aleatoria(qtd, minimo, maximo):
 
 
 
-def salvar_log_e_historico(nome, datahora, operacoes, numeros):
+def salvar_log_e_historico(nome, datahora, resultado, lista_numeros, descricao_operacoes):
     pasta = "arquivos"
     os.makedirs(pasta, exist_ok=True)
 
     caminho_log = os.path.join(pasta, "log.txt")
     with open(caminho_log, "a", encoding="utf-8") as log:
-        log.write(f"Nome do usuário: {nome} | Data e hora: {datahora}\n")
+        log.write(f"Nome do usuário: {nome} | Data e hora: {datahora} | Operações: {', '.join(descricao_operacoes)}\n ")
 
     caminho_hist = os.path.join(pasta, "historico.txt")
     with open(caminho_hist, "a", encoding="utf-8", newline="\n") as hist:
         hist.write(f"\n=== Histórico de cálculos ===\nUsuário: {nome}\nData/hora: {datahora}\n")
-        hist.write(f"Lista: {numeros}\n")
-        hist.write(f"Resultado do cálculo: {operacoes}\n")
+        hist.write(f"Lista: {lista_numeros}\n")
+        hist.write(f"Resultado do cálculo:\n")
+        for chave, valor in resultado.items():
+            hist.write(f"{chave.capitalize()}: {valor}\n")
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
     # se o metodo é post
     if request.method == 'POST':
         nome = request.form['nome'] 
+        data = datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
 
         # se todos os itens estiverem preenchidos, peque o valor
-        if all(request.form.get(x) for x in ['qtd', 'minimo', 'maximo']):
-            qtd = int(request.form['qtd'])
-            minimo = int(request.form['minimo'])
-            maximo = int(request.form['maximo'])
-            numeros = gerar_lista_aleatoria(qtd, minimo, maximo) # gere lista aleatoria
-        else:
-            numeros_str = request.form['numeros']
-            numeros = [int(x) for x in numeros_str.split(',') if x.strip().isdigit()] # pegue todos os numeros
+        try:
+            if all(request.form.get(x) for x in ['qtd', 'minimo', 'maximo']):
+                qtd = int(request.form['qtd'])
+                minimo = int(request.form['minimo'])
+                maximo = int(request.form['maximo'])
+                lista_numeros = gerar_lista_aleatoria(qtd, minimo, maximo) # gere lista aleatoria
+            else:
+                numeros_str = request.form['numeros']
+                lista_numeros = [int(x) for x in numeros_str.split(',') if x.strip().isdigit()] # pegue todos os numeros
     
+            operacoes_escolhidas = request.form.getlist('operacoes')
+            operacoes_realizadas = {}
+            descricao_operacoes = []
+            
 
+            if 'media' in operacoes_escolhidas:
+                operacoes_realizadas['media'] = media(lista_numeros)
+                descricao_operacoes.append('Média')
+            if 'moda' in operacoes_escolhidas:
+                operacoes_realizadas['moda'] = moda(lista_numeros)
+                descricao_operacoes.append('Moda')
+            if 'mediana' in operacoes_escolhidas:
+                operacoes_realizadas['mediana'] = mediana(lista_numeros)
+                descricao_operacoes.append('Mediana')
+            if 'desvio' in operacoes_escolhidas:
+                operacoes_realizadas['desvio'] = desvio_padrao(lista_numeros)
+                descricao_operacoes.append('Desvio Padrão')
+
+            # Caso nenhuma opção seja marcada, faz tudo
+            if not operacoes_escolhidas:
+                operacoes_realizadas['media'] = media(lista_numeros)
+                operacoes_realizadas['moda'] = moda(lista_numeros)
+                operacoes_realizadas['mediana'] = mediana(lista_numeros)
+                operacoes_realizadas['desvio'] = desvio_padrao(lista_numeros)
+                descricao_operacoes = ['Todas as operações']
+
+        
+        except ZeroDivisionError:
+            return render_template("erro.html", mensagem="Não é possível dividir por zero.")
+        except ValueError as ve:
+            return render_template("erro.html", mensagem=str(ve))
+        except Exception as e:
+            return render_template("erro.html", mensagem="Erro inesperado: " + str(e))
+       
+
+            # operacoes = (f"\nMédia: {resultado['media']}\nMediana: {resultado['mediana']}\nModa: {resultado['moda']}\nDesvio padrão: {resultado['desvio']}")
         resultado = {
-            'media': media(numeros),
-            'moda': moda(numeros),
-            'mediana': mediana(numeros),
-            'desvio': desvio_padrao(numeros),
-            'lista': numeros,
-            'nome': nome,
-            'data': datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+            "nome": nome,
+            "data":data,
+            "lista":lista_numeros,
+            "operacao": operacoes_realizadas
         }
-
-        operacoes = (f"\nMédia: {resultado['media']}\nMediana: {resultado['mediana']}\nModa: {resultado['moda']}\nDesvio padrão: {resultado['desvio']}")
-
-        salvar_log_e_historico(nome, resultado['data'], operacoes, numeros)
+        
+        salvar_log_e_historico(nome, data, operacoes_realizadas, lista_numeros, descricao_operacoes)
 
         return render_template('resultado.html', resultado=resultado)
 
