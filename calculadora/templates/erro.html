@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Erro!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+  <style>
+    body {
+      font-family: Arial, sans-serif; 
+      text-align: center;
+      padding: 50px;
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="caixa-erro">
+    <h1>⚠️ Ocorreu um erro!</h1>
+    <p>{{ mensagem }} Preencha valores válidos</p>
+    <a href="{{ url_for('index') }}">Tentar novamente</a>
+  </div>
+</body>
+</html>
