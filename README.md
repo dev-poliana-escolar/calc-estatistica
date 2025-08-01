@@ -2,9 +2,37 @@
 [![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=19952851&assignment_repo_type=AssignmentRepo)
 # Projeto Final da Disciplina
 
-Antes de utilizar essa branch, tenha conhecimento basico de ambiente virtual.
+# TUTORIAL 
 
-## Tema: Calculadora de Estatísticas de Dados
+Para que a calculadora funcione corretamente, você precisa seguir os seguintes passos para a instalação de um ambiente virtual Python.
+
+1. CLone este projeto em sua máquina
+2. Instale o ambiente virtual na pasta `📁 projeto-final-grupo-4-ilp/`, no terminal *bash*:
+	```bash
+		python -m venv venv
+	```
+3. Ative o ambiente no *bash*:
+	```bash
+		source venv/Scripts/activate
+	```
+4. Instale as pendências:
+	```bash
+	pip install -r requirements.txt
+	```
+
+Após a instalação, pelo terminal, entre na pasta `📁 calculadora` e execute o projeto:
+```bash
+	py app.py
+```
+
+Desse modo, o terminal deve lhe fornecer um link como este: 
+* Running on http://127.0.0.1:5000
+
+
+***
+
+
+# Tema: Calculadora de Estatísticas de Dados
 
 - **Descrição:** Implementar uma calculadora que ACEITE UMA LISTA DE NÚMEROS e calcule estatísticas básicas.
 
