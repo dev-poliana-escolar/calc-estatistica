@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    background-color: #f5f5f5;
+}
+.calculadora{
+    display: flex;
+    justify-content: center;
+    margin-top: 2em;
+    font-family: 'Roboto', monospace; 
+    
+}
+.calculadora__corpo{
+    background-color: #1e1e1e;
+    padding: 3em 2em 4em 2em;
+    border-radius: 10px;
+
+}
+
+.titulo{
+    color: #cfe8fc;
+    padding: 16px 0px 16px;
+    font-weight: 600;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.calc-form .visor, .corpo{
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 1em;
+   
+}
+
+.corpo{
+    background-color: #7a7777; 
+}
+
+.visor{
+    background-color: #d0e99f; 
+}
+
+.visor .campo{
+    border: none;
+    border-radius: 10px;
+    height: 30px;
+ 
+}
+
