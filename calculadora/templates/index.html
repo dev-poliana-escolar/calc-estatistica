@@ -5,43 +5,53 @@
     <title>Calculadora Estatística</title>
 </head>
 <body>
-    <h1>Calculadora Estatística</h1>
-    <form method="POST" id="formulario">
-        <label>Seu nome:</label><br>
-        
-        <input type="text" name="nome" required><br><br>
+    {% block titulo %}
+        <h1>Calculadora Estatística</h1>
+    {% endblock titulo %}
+    
 
-        <div id="prencher__manual">
-            <label>Digite os números separados por vírgula:</label><br>
-            <input type="text" name="numeros" placeholder="ex: 10, 20, 30"><br><br>
-        </div>
+    {% block formulario %}
+        <form method="POST" id="formulario">
+            {% if not nome %}
+                <label>Seu nome:</label><br>
+                <input type="text" name="nome" required><br><br>
+            {% endif %}
 
-         <label>
-            <input type="checkbox" id="aleatorio" onclick="ativarCampos()"> Deseja criar aleatório?
-        </label><br><br>
+            <div id="prencher__manual">
+                <label>Digite os números separados por vírgula:</label><br>
+                <input type="text" name="numeros" placeholder="ex: 10, 20, 30"  ><br><br>
+            </div>
 
-         <fieldset>
-            <legend>Quais operações deseja fazer?</legend>
-            <label><input type="checkbox" name="operacoes" value="media"> Média</label><br>
-            <label><input type="checkbox" name="operacoes" value="moda"> Moda</label><br>
-            <label><input type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
-            <label><input type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
-        </fieldset><br>
+            <label>
+                <input type="checkbox" id="aleatorio" onclick="ativarCampos()"> Deseja criar aleatório?
+            </label><br><br>
 
-        <div id="formulario__prencher-aleatorio" style="display:none;">
-            <label>Quantidade de números:</label><br>
-            <input type="number" name="qtd" min="1"><br><br>
+            <fieldset>
+                <legend>Quais operações deseja fazer?</legend>
+                <label><input type="checkbox" name="operacoes" value="media"> Média</label><br>
+                <label><input type="checkbox" name="operacoes" value="moda"> Moda</label><br>
+                <label><input type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
+                <label><input type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
+            </fieldset><br>
 
-            <label>Valor mínimo possível:</label><br>
-            <input type="number" name="minimo" min="1"><br><br>
+            <div id="formulario__prencher-aleatorio" style="display:none;">
+                <label>Tamanho da lista:</label><br>
+                <input type="number" name="qtd" min="1"><br><br>
 
-            <label>Valor máximo possível:</label><br>
-            <input type="number" name="maximo" min="1" ><br><br>
-        </div>
+                <label>Valor mínimo possível:</label><br>
+                <input type="number" name="minimo" min="1"><br><br>
 
-        <button type="submit">Calcular</button>
-    </form>
+                <label>Valor máximo possível:</label><br>
+                <input type="number" name="maximo" min="1" ><br><br>
+            </div>
 
-<script src="../static/js/script.js"></script>
+            <button type="submit">Calcular</button>
+        </form>
+    {% endblock formulario %}
+    
+{% block scripts %}
+    <script src="../static/js/script.js"></script>
+{% endblock scripts %}
+
 </body>
 </html>

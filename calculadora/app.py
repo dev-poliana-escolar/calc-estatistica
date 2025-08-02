@@ -1,11 +1,16 @@
-from flask import Flask, render_template, request 
 from collections import Counter
 from math import sqrt
 import random
 import datetime
 import os
+from flask import Flask, render_template, request, session, redirect, url_for
+from dotenv import load_dotenv
+import os
+
+load_dotenv() 
 
 app = Flask(__name__)
+app.secret_key = os.getenv("SECRET_KEY")
 
 def media(lista_numero):
     quantidade_de_elementos = len(lista_numero)
@@ -120,21 +125,150 @@ def index():
             return render_template("erro.html", mensagem="Erro inesperado: " + str(e))
        
 
-            # operacoes = (f"\nMédia: {resultado['media']}\nMediana: {resultado['mediana']}\nModa: {resultado['moda']}\nDesvio padrão: {resultado['desvio']}")
+           
         resultado = {
             "nome": nome,
             "data":data,
             "lista":lista_numeros,
             "operacao": operacoes_realizadas
         }
-        
+
+        session['nome'] = nome
+        session['lista'] = lista_numeros
+
+    
         salvar_log_e_historico(nome, data, operacoes_realizadas, lista_numeros, descricao_operacoes)
 
         return render_template('resultado.html', resultado=resultado)
 
     return render_template('index.html')
 
-        
+
+@app.route('/repetir', methods=['POST'])
+def repetir():
+    acao = request.form.get('acao')
+
+    if acao == 'mesma':
+        if 'lista' not in session or 'nome' not in session:
+            return redirect(url_for('index'))
+
+        return render_template('repetir.html', nome=session['nome'], lista=session['lista'])
+
+    elif acao == 'nova':
+        return redirect(url_for('nova_lista'))
+
+    return redirect(url_for('index'))
+
+@app.route('/calc_mesma_lista', methods=['POST'])
+def calc_mesma_lista():
+    nome = session.get('nome')
+    lista = session.get('lista')
+
+    if not nome or not lista:
+        return redirect(url_for('index'))
+
+    operacoes_escolhidas = request.form.getlist('operacoes')
+    operacoes_realizadas = {}
+    descricao_operacoes = []
+
+    if 'media' in operacoes_escolhidas:
+        operacoes_realizadas['media'] = media(lista)
+        descricao_operacoes.append('Média')
+    if 'moda' in operacoes_escolhidas:
+        operacoes_realizadas['moda'] = moda(lista)
+        descricao_operacoes.append('Moda')
+    if 'mediana' in operacoes_escolhidas:
+        operacoes_realizadas['mediana'] = mediana(lista)
+        descricao_operacoes.append('Mediana')
+    if 'desvio' in operacoes_escolhidas:
+        operacoes_realizadas['desvio'] = desvio_padrao(lista)
+        descricao_operacoes.append('Desvio Padrão')
+
+    # Caso nenhuma opção seja marcada, faz tudo
+    if not operacoes_escolhidas:
+        operacoes_realizadas['media'] = media(lista)
+        operacoes_realizadas['moda'] = moda(lista)
+        operacoes_realizadas['mediana'] = mediana(lista)
+        operacoes_realizadas['desvio'] = desvio_padrao(lista)
+        descricao_operacoes = ['Todas as operações']
+
+    data = datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+
+    salvar_log_e_historico(nome, data, operacoes_realizadas, lista, descricao_operacoes)
+
+    resultado = {
+        "nome": nome,
+        "data": data,
+        "lista": lista,
+        "operacao": operacoes_realizadas
+    }
+
+    return render_template("resultado.html", resultado=resultado)
+
+@app.route('/nova_lista', methods=['GET', 'POST'])
+def nova_lista():
+    nome = session.get('nome', '')  # mantém o nome da sessão, se existir
+
+    if request.method == 'POST':
+        # processa os dados enviados no formulário da nova lista
+
+        try:
+            if all(request.form.get(x) for x in ['qtd', 'minimo', 'maximo']):
+                qtd = int(request.form['qtd'])
+                minimo = int(request.form['minimo'])
+                maximo = int(request.form['maximo'])
+                lista_numeros = gerar_lista_aleatoria(qtd, minimo, maximo) 
+            else:
+                numeros_str = request.form['numeros']
+                lista_numeros = [int(x) for x in numeros_str.split(',') if x.strip().isdigit()]
+
+            operacoes_escolhidas = request.form.getlist('operacoes')
+            operacoes_realizadas = {}
+            descricao_operacoes = []
+
+            if 'media' in operacoes_escolhidas:
+                operacoes_realizadas['media'] = media(lista_numeros)
+                descricao_operacoes.append('Média')
+            if 'moda' in operacoes_escolhidas:
+                operacoes_realizadas['moda'] = moda(lista_numeros)
+                descricao_operacoes.append('Moda')
+            if 'mediana' in operacoes_escolhidas:
+                operacoes_realizadas['mediana'] = mediana(lista_numeros)
+                descricao_operacoes.append('Mediana')
+            if 'desvio' in operacoes_escolhidas:
+                operacoes_realizadas['desvio'] = desvio_padrao(lista_numeros)
+                descricao_operacoes.append('Desvio Padrão')
+
+            if not operacoes_escolhidas:
+                operacoes_realizadas['media'] = media(lista_numeros)
+                operacoes_realizadas['moda'] = moda(lista_numeros)
+                operacoes_realizadas['mediana'] = mediana(lista_numeros)
+                operacoes_realizadas['desvio'] = desvio_padrao(lista_numeros)
+                descricao_operacoes = ['Todas as operações']
+
+            data = datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')
+
+            salvar_log_e_historico(nome, data, operacoes_realizadas, lista_numeros, descricao_operacoes)
+
+            resultado = {
+                "nome": nome,
+                "data": data,
+                "lista": lista_numeros,
+                "operacao": operacoes_realizadas
+            }
+
+            # Atualiza a lista na sessão para futuras operações com a mesma lista
+            session['lista'] = lista_numeros
+
+            return render_template('resultado.html', resultado=resultado)
+
+        except Exception as e:
+            return render_template("erro.html", mensagem="Erro: " + str(e))
+
+    # GET: apenas exibe o formulário
+    return render_template('nova_lista.html', nome=nome)
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)

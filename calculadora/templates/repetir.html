@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova operação com mesma lista</title>
+</head>
+<body>
+    <h1>Olá {{ nome }}! Você está usando a mesma lista:</h1>
+    <p>Lista: {{ lista }}</p>
+
+    <form method="POST" action="{{ url_for('calc_mesma_lista') }}">
+        <fieldset>
+            <legend>Quais operações deseja fazer?</legend>
+            <label><input type="checkbox" name="operacoes" value="media"> Média</label><br>
+            <label><input type="checkbox" name="operacoes" value="moda"> Moda</label><br>
+            <label><input type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
+            <label><input type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
+        </fieldset><br>
+        <button type="submit">Calcular</button>
+    </form>
+</body>
+</html>
