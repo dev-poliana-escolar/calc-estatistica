@@ -20,7 +20,26 @@ Para que a calculadora funcione corretamente, você precisa seguir os seguintes 
 	pip install -r requirements.txt
 	```
 
-Após a instalação, pelo terminal, entre na pasta `📁 calculadora` e execute o projeto:
+Logo, você deve criar um arquivo chamado `.env`, ele é importante para realizar **sessões de usuário** com o Flask.
+
+## Chave secreta
+Entre na pasta `📁 calculadora`. Você deve criar um arquivo chamado `.env`, ele é importante para realizar **sessões de usuário** com o Flask. 
+
+No arquivo `.env`, escreva:
+```
+# exemplo
+SECRET_KEY="coloque_sua_chave_aqui"
+```
+1. Para criar sua chave, digite no terminal o comando:
+	```bash
+	python -c "import secrets; print(secrets.token_hex(32))"
+	```
+	1.1 Vai gerar algo parecido com isso:
+	```b7a84f30a4d54783cdb50b597b8c7a267b94c2c40cf5f71102f7e8e6d7c541df```
+	- Edite sua SECRET_KEY
+
+
+Após isso, pelo terminal, execute o projeto:
 ```bash
 	py app.py
 ```
