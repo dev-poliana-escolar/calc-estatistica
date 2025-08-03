@@ -61,15 +61,15 @@ Desse modo, o terminal deve lhe fornecer um link como este:
 Tema: Calculadora estatística
 
 1. Tela inicial
-	![alt text](ft1.png)
+	![alt text](images/ft1.png)
 2. Tela de resultados
-	![alt text](ft2.png)
+	![alt text](images/ft2.png)
 3. Tela de calcular com a mesma lista
-	![alt text](ft3.png)
+	![alt text](images/ft3.png)
 4. Tela de criar/calcular uma nova lista
-	![alt text](ft4.png)
+	![alt text](images/ft4.png)
 5. Tela de erro
-	![alt text](ft5.png)
+	![alt text](images/ft5.png)
 
 
 ___
