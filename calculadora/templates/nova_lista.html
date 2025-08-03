@@ -4,12 +4,19 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Nova Lista</title>
+    {% block title %}
+       <title>Nova Lista</title>
+    {% endblock title %}
 </head>
 <body>
-    {% block titulo %}
-      <h2>Olá {{ nome }}! Você está prestes a criar uma nova lista</h2>
-    {% endblock titulo %}
+  {% block digite_nome %}
+     
+      <h1 class="h4">{{ nome }}! Você está prestes a criar uma nova lista</h1>
+    
+  {% endblock digite_nome %}
+   
+    
+    
   
 
 </body>

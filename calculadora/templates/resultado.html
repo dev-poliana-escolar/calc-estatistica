@@ -1,26 +1,51 @@
+{% extends "base.html" %}
+
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Resultados</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+        <title>Resultado</title>
+    {% endblock title %}
+    
 </head>
 <body>
-    <h1>Olá {{ resultado.nome }}!</h1>
-    <p>Data: {{ resultado.data }}</p>
-    <p>Lista: {{ resultado.lista }}</p>
-    <ul>
-        {% for chave, valor in resultado.operacao.items() %}
-        <li>{{ chave.capitalize() }}: {{ valor }}</li>
-        {% endfor %}
-    </ul>
-  
-    <form action="{{ url_for('repetir') }}" method="POST">
-        <p>Deseja fazer uma nova operação?</p>
-        <button type="submit" name="acao" value="mesma">Usar a mesma lista</button>
-        <button type="submit" name="acao" value="nova">Usar nova lista</button>
-    </form>
-    
-    <a href="/">Saír da sessão</a>
 
+    {% block content %}
+        {% block header %}
+            <section class="visor">
+                <h1 class="h3">Olá {{ resultado.nome }}!</h1>
+                <p>Data: {{ resultado.data }}</p>
+                <p>Lista: {{ resultado.lista }}</p>
+            </section>
+        {% endblock header %}
+       
+        {% block body %}
+            <section class="corpo">
+                <p>Resultado:</p>
+                <ul>
+                    {% for chave, valor in resultado.operacao.items() %}
+                    <li><strong>{{ chave.capitalize() }}:</strong> {{ valor }}</li>
+                    {% endfor %}
+                </ul>
+
+                <hr>
+            
+                <form action="{{ url_for('repetir') }}" method="POST">
+                    <p>Deseja fazer uma nova operação?</p>
+                    <button type="submit" name="acao" value="mesma" class="btn btn-primary">Usar a mesma lista</button>
+                    <button type="submit" name="acao" value="nova" class="btn btn-success">Usar nova lista</button>
+                </form>
+                <hr>
+                <a href="/" class="btn btn-outline-dark">Saír da sessão</a>
+            </section>
+        
+        {% endblock body %}
+        
+    {% endblock content %}
+    
 </body>
 </html>
+
+

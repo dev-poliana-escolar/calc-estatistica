@@ -1,80 +1,87 @@
+{% extends "base.html" %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Calculadora Estatística</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/reset.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    
+    {% block title %}
+        <title>Calculadora Estatística</title>
+    {% endblock title %}
     
 </head>
 <body>
-    <div class="calculadora">
-        <div class="calculadora__corpo">
-            <content>
-                <div class="calc-header">
-                     {% block titulo %}
-                        <h1 class="titulo">Calculadora Estatística</h1>
-                    {% endblock titulo %}
-                </div>
-
-                {% block formulario %}
-                    <div class="calc-form">
-                        <form method="POST" id="formulario">
-                            <section class="visor">
+    {% block content %}
+        {% block formulario %}
+            <div class="calc-form">
+                <form method="POST" id="formulario">
+                    {% block header %}
+                        <section class="visor">
+                            {% block digite_nome %}
                                 {% if not nome %}
-                                    <label>Seu nome:</label><br>
-                                    <input type="text" name="nome" required class="campo"><br><br>
+                                    <label class="form-label" for="nome">Digite seu nome:</label><br>
+                                    <input type="text" name="nome" id="nome" required class="campo form-control">
                                 {% endif %}
-
-                                <div id="prencher__manual">
-                                    <label>Digite os números separados por vírgula:</label><br>
-                                    <input type="text" name="numeros" placeholder="ex: 10, 20, 30" class="campo" ><br><br>
-                                </div>
-
-                                <label>
-                                    <input type="checkbox" id="aleatorio" onclick="ativarCampos()"> Deseja criar aleatório?
-                                </label><br><br>
-                            </section>
-
-                            <section class="corpo">
-                                <fieldset>
-                                    <legend>Quais operações deseja fazer?</legend>
-                                    <label><input type="checkbox" name="operacoes" value="media"> Média</label><br>
-                                    <label><input type="checkbox" name="operacoes" value="moda"> Moda</label><br>
-                                    <label><input type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
-                                    <label><input type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
-                                </fieldset><br>
-
-                                <div id="formulario__prencher-aleatorio" style="display:none;">
-                                    <label>Tamanho da lista:</label><br>
-                                    <input type="number" name="qtd" min="1"><br><br>
-
-                                    <label>Valor mínimo possível:</label><br>
-                                    <input type="number" name="minimo" min="1"><br><br>
-
-                                    <label>Valor máximo possível:</label><br>
-                                    <input type="number" name="maximo" min="1" ><br><br>
-                                </div>
-
-                                <button type="submit">Calcular</button>
-                            </section>
-                        </form>
+                                <br>
+                            {% endblock digite_nome %}
                             
+                            {% block pergunta %}
+                                <div id="prencher__manual">
+                                    <label class="form-label" for="numeros">Digite os números separados por vírgula:</label><br>
+                                    <input type="text" name="numeros" id="numeros"placeholder="ex: 10, 20, 30" class="campo form-control" >
+                                </div><br>
 
-                    </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="aleatorio" onclick="ativarCampos()">
+                                    <label class="form-check-label" for="aleatorio">
+                                        Deseja aleatório?
+                                    </label><br>
+                                </div>
+                            {% endblock pergunta %}
 
-                {% endblock formulario %}    
-            </content>
+                        </section>
+                    {% endblock header %}
+                    
+                    {% block body %}
+                        <section class="corpo">
+                            <div id="formulario__prencher-aleatorio" style="display:none;">
+                                <label class="form-label" for="qtd">Tamanho da lista:</label><br>
+                                <input type="number" name="qtd" id="qtd" min="1" class="form-control"><br><br>
+
+                                <label class="form-label" for="minimo">Valor mínimo possível:</label><br>
+                                <input type="number" name="minimo" id="minimo" min="1" class="form-control"><br><br>
+
+                                <label class="form-label" for="maximo">Valor máximo possível:</label><br>
+                                <input type="number" name="maximo" id="maximo" min="1" class="form-control" ><br><br>
+                            </div>
+
+                            <div class="operacoes">
+                                <div class="legenda">
+                                    <span class="legenda__titulo">Quais operações deseja fazer?</span><br>
+                                    <span class="text-muted legenda__descricao">Clique 'calcular' caso queira executar todas as operações</span>
+                                </div>
+                                
+                                <fieldset class="form-check">
+                                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="media"> Média</label><br>
+                                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="moda"> Moda</label><br>
+                                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
+                                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
+                                </fieldset><br>
+                            </div>
+                        
+                            <button type="submit" class="btn btn-primary">Calcular</button>
+                        </section>
+                    {% endblock body %}
+                    
+                </form>
+                    
+            </div>
+
+        {% endblock formulario %}  
+{% endblock content %}
                 
-        </div>
-    </div>
-        
+                
+                    
+       
     
-{% block scripts %}
-    <script src="../static/js/script.js"></script>
-{% endblock scripts %}
 
 </body>
 </html>

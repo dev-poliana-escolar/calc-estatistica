@@ -1,3 +1,52 @@
+{% extends "base.html" %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+       <title>Nova operação com mesma lista</title>
+    {% endblock title %}
+
+    
+</head>
+<body>
+    {% block content %}
+        <section class="visor">
+            <h1 class="h3">Olá {{ nome }}! Sua lista é:</h1>
+            <p>Lista: {{ lista }}</p>
+        </section>
+
+        <section class="corpo">
+            <form method="POST" action="{{ url_for('calc_mesma_lista') }}">
+
+            <div class="operacoes">
+                <div class="legenda">
+                    <span class="legenda__titulo">Quais operações deseja fazer?</span><br>
+                    <span class="text-muted legenda__descricao">Clique 'calcular' caso queira executar todas as operações</span>
+                </div>
+                    
+                <fieldset class="form-check">
+                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="media"> Média</label><br>
+                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="moda"> Moda</label><br>
+                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="mediana"> Mediana</label><br>
+                    <label><input class="form-check-input" type="checkbox" name="operacoes" value="desvio"> Desvio padrão</label><br>
+                </fieldset><br>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+
+        </section>
+    {% endblock content %}
+    
+
+    
+</body>
+</html>
+
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
