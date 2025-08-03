@@ -3,10 +3,10 @@
 
 # 📑 SUMÁRIO
 
-1. [📦 Tutorial](#tutorial)
-2. [🖼️ Fotos do sistema](#fotos-do-sistema)
-3. [📊 Tema: Calculadora de Estatísticas de Dados](#tema-calculadora-de-estatísticas-de-dados)
-4. [👥 Discentes](#discentes)
+1. [📦 Tutorial](#📦tutorial)
+2. [🖼️ Fotos do sistema](#🖼️fotos-do-sistema)
+3. [📊 Tema: Calculadora de Estatísticas de Dados](#📊tema-calculadora-de-estatísticas-de-dados)
+4. [👥 Discentes](#👥discentes)
 
 
 
