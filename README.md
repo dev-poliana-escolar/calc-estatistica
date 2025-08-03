@@ -4,7 +4,7 @@
 ## 📑 SUMÁRIO
 
 1. 📦 [Tutorial](#-tutorial)
-2. 🖼️ [Fotos do sistema](##%EF%B8%8F-fotos-do-sistema)
+2. 🖼️ [Fotos do sistema](#%EF%B8%8F-fotos-do-sistema)
 3. 📊 [Tema: Calculadora de Estatísticas de Dados](#-tema-calculadora-de-estatísticas-de-dados)
 4. 👥 [Discentes](#-discentes)
 
