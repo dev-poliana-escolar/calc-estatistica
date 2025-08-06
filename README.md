@@ -69,8 +69,8 @@ Tema: Calculadora estatística
  ![alt text](images/ft4.png)
 5. Tela de erro\
  ![alt text](images/ft5.png)
-6. Exibir histórico 
-	![alt text](images/ft6.png)
+6. Exibir histórico\
+![alt text](images/ft6.png)
 ___
 
 ### 📊 Tema: Calculadora de Estatísticas de Dados
