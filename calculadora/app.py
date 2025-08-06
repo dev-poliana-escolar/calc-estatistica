@@ -158,5 +158,30 @@ def calc_mesma_lista():
     return render_template("resultado.html", resultado=resultado)
 
 
+@app.route('/historico')
+def historico():
+    nome = session.get('nome')
+    if not nome:
+        return redirect(url_for('index'))
+
+    historicos = []
+    try:
+        with open("arquivos/historico.txt", "r", encoding="utf-8") as hist:
+            conteudo = hist.read().split("\n=== Histórico de cálculos ===\n")
+            for bloco in conteudo:
+                  if bloco.strip().startswith(f"Usuário: {nome}"):
+                    # Remove apenas a linha "usuário: ..."
+                    linhas = bloco.strip().splitlines() # divide o bloco em linhas
+                    linhas_sem_usuario = [linha for linha in linhas if not linha.startswith("Usuário:")]
+                    bloco_limpo = "\n".join(linhas_sem_usuario)
+                    historicos.append(bloco_limpo)
+                    
+    except FileNotFoundError:
+        historicos = ["Nenhum histórico encontrado."]
+
+    return render_template("historico.html", nome=nome, historicos=historicos)
+
+
+
 if __name__ == '__main__':
     app.run(debug=False)
