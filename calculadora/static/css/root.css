@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+:root{
+    --branco-gelo: #e7e6e6;
+    --limao: #c7d63d;
+    --cinza-claro: #b3b3b3;
+    --algodao-azul: #c0d6e7;
+    --preto-fosco: #1e1e1e;
+    --font-roboto-mono: 'Roboto Mono', monospace;
+
+}

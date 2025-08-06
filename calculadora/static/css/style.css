@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+@import url(root.css);
 
 /* Deixe html e body ocuparem 100% da altura da tela */
 html, body {
@@ -22,14 +22,7 @@ main {
     padding: 1em 0;
 }
 
-:root{
-    --branco-gelo: #e7e6e6;
-    --limao: #c7d63d;
-    --cinza-claro: #b3b3b3;
-    --algodao-azul: #c0d6e7;
-    --preto-fosco: #1e1e1e;
 
-}
 body{
     background-color: var(--branco-gelo);
     font-size: 16px;
@@ -39,7 +32,7 @@ body{
     justify-content: center;
     margin-top: 2em;
     margin-bottom: 3em;
-    font-family: 'Roboto Mono', monospace; 
+    font-family: var(--font-roboto-mono); 
 
     
 }
